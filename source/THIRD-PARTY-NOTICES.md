@@ -1,6 +1,6 @@
 # Third-party notices · Windows / macOS
 
-`b站downloader` 本地版 v1.0.0 基于上游 v1.3.1。上游在同一仓库维护 Windows x64 与 macOS Apple Silicon arm64 分发包。前端保留 Apache-2.0（见 `LICENSE`），直接来源为作者的 [原 Mac 仓库](https://github.com/srrrr22rr/bilibili_downloader_for_mac)，更早来源为 [Henryhaohao/Bilibili_video_download](https://github.com/Henryhaohao/Bilibili_video_download)。统一仓库保留上游许可与来源说明。
+`b站downloader` 本地版 v1.0.1 基于上游 v1.3.1。上游在同一仓库维护 Windows x64 与 macOS Apple Silicon arm64 分发包。前端保留 Apache-2.0（见 `LICENSE`），直接来源为作者的 [原 Mac 仓库](https://github.com/srrrr22rr/bilibili_downloader_for_mac)，更早来源为 [Henryhaohao/Bilibili_video_download](https://github.com/Henryhaohao/Bilibili_video_download)。统一仓库保留上游许可与来源说明。
 
 运行环境和独立媒体工具继续遵循各自许可证。**两个平台的组件、二进制和哈希不同，不能混用。** Windows 包的精确依赖、工具输出及文件哈希记录在 `BUILD-MANIFEST.json`；Mac 构建结果记录在 App 内 `Contents/Resources/BUILD-MANIFEST.json`。上游构建记录见 [Apple Silicon CI 日志](https://github.com/srrrr22rr/bilibili_downloader/actions/runs/39409046290/job/118581980999)。
 

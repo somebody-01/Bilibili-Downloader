@@ -16,7 +16,7 @@ ShowUninstDetails show
 !include "FileFunc.nsh"
 !include "Sections.nsh"
 !define PRODUCT "B站下载器"
-!define VER "v1.0.0"
+!define VER "v1.0.1"
 !define RELEASE "2026-12-20"
 !define KEY "Software\LocalApps\BilibiliDownloader"
 !define ARP "Software\Microsoft\Windows\CurrentVersion\Uninstall\LocalApps.BilibiliDownloader"
@@ -33,11 +33,11 @@ ShowUninstDetails show
 Name "${PRODUCT} ${VER}"
 OutFile "${OUTPUT_INSTALLER_FILE}"
 BrandingText "Windows x64   /   ${VER}   /   ${RELEASE}"
-VIProductVersion "1.0.0.0"
+VIProductVersion "1.0.1.0"
 VIAddVersionKey "ProductName" "${PRODUCT}"
 VIAddVersionKey "FileDescription" "${PRODUCT} 安装程序 · ${VER}"
 VIAddVersionKey "ProductVersion" "${VER}"
-VIAddVersionKey "FileVersion" "1.0.0.0"
+VIAddVersionKey "FileVersion" "1.0.1.0"
 VIAddVersionKey "LegalCopyright" "B站下载器 · 本地打包"
 Var StartMenuFolder
 Var DeskChosen
@@ -54,7 +54,7 @@ Var MenuCreated
 !define MUI_ABORTWARNING
 !define MUI_UNABORTWARNING
 !define MUI_ICON "${APPICON}"
-!define MUI_WELCOMEPAGE_TITLE "安装 B站下载器 v1.0.0"
+!define MUI_WELCOMEPAGE_TITLE "安装 B站下载器 v1.0.1"
 !define MUI_WELCOMEPAGE_TEXT "包含下载器、FFmpeg、yt-dlp 和配套运行库。请仅下载已获得授权的内容。$\r$\n$\r$\n请选择安装范围、快捷方式和安装位置。仅当具备相应权限时，向导才会显示所有用户选项。$\r$\n$\r$\n请使用独立空目录。向导不会覆盖旧版或自动启动应用。"
 !insertmacro MUI_PAGE_WELCOME
 !insertmacro MUI_PAGE_LICENSE "${GENERATED}\notice.txt"
@@ -68,7 +68,7 @@ Var MenuCreated
 !define MUI_PAGE_CUSTOMFUNCTION_LEAVE CheckMenuPage
 !insertmacro MUI_PAGE_STARTMENU Application $StartMenuFolder
 !insertmacro MUI_PAGE_INSTFILES
-!define MUI_FINISHPAGE_TITLE "v1.0.0 安装完成"
+!define MUI_FINISHPAGE_TITLE "v1.0.1 安装完成"
 !define MUI_FINISHPAGE_TEXT "B站下载器 已安装。可以使用所选快捷方式，或在安装目录中打开 b站downloader.exe。$\r$\n$\r$\n默认下载文件夹在当前用户的下载目录中。卸载时保留已下载内容。"
 !insertmacro MUI_PAGE_FINISH
 !define MUI_UNCONFIRMPAGE_TEXT_TOP "请先等待下载任务完成并退出下载器。卸载保留个人下载、缓存和用户文件。$\r$\n$\r$\n本次将移除程序、已登记的快捷方式和卸载信息。"

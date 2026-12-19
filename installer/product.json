@@ -1,18 +1,18 @@
 {
   "title": "B站下载器",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "slug": "BilibiliDownloader",
   "folder": "Bilibili Downloader",
-  "filever": "1.0.0.0",
+  "filever": "1.0.1.0",
   "label": "B站下载器",
   "main": "b站downloader.exe",
   "old": "BilibiliDownloader-2026-10-20",
   "intro": "包含下载器、FFmpeg、yt-dlp 和配套运行库。请仅下载已获得授权的内容。",
   "remove": "请先等待下载任务完成并退出下载器。卸载保留个人下载、缓存和用户文件。",
   "note": "默认下载文件夹在当前用户的下载目录中。卸载时保留已下载内容。",
-  "tag": "v1.0.0",
+  "tag": "v1.0.1",
   "marker": ".BilibiliDownloader-nsis.ini",
-  "installer": "Bilibili-Downloader-v1.0.0-Setup-x64.exe",
+  "installer": "Bilibili-Downloader-v1.0.1-Setup-x64.exe",
   "license_page": true,
   "notice": "B 站下载器前端采用 Apache License 2.0。随附的 Windows 版 FFmpeg 与 yt-dlp 二进制采用 GPL 3.0 或更高版本。详见安装目录中的 LICENSE、THIRD-PARTY-NOTICES.md 和 licenses 文件夹。",
   "icon": "installer/app.ico",
@@ -25,9 +25,9 @@
     "LICENSE"
   ],
   "files": {
-    "BUILD-MANIFEST.json": "087c5186a46938c8cabfb6f6e71d230f9b927afee43477a6a3667ba2ae856933",
+    "BUILD-MANIFEST.json": "6dfea6203145d62ab9531c89a4e2f7d090332fa778793b59963d56e3b5db1e06",
     "LICENSE": "1eb85fc97224598dad1852b5d6483bbcf0aa8608790dcc657a5a2a761ae9c8c6",
-    "THIRD-PARTY-NOTICES.md": "9d7c3ae9f63459737aa63b65229921047408d950665f947f5b907495408d08e9",
+    "THIRD-PARTY-NOTICES.md": "0419cb8a5a266b39fb69765b8996262c09ddd358d27005adb6ef9832f6729026",
     "_internal\\VCRUNTIME140.dll": "d5e4d9a3e835fa679450145d6a7d94e36573a509317111904d9b3712c30d9066",
     "_internal\\VCRUNTIME140_1.dll": "1f2d41c4aa5db0bc33ebf7b66d72943a817d7ce6cbe880502a9403823633093f",
     "_internal\\_bz2.pyd": "5ea07e4cdd7941b849dd0161b139e1f25782410ca24a87caa04a27294bbfd597",
@@ -100,7 +100,7 @@
     "_internal\\setuptools\\_vendor\\jaraco\\text\\Lorem ipsum.txt": "37fedcffbf73c4eb9f058f47677cb33203a436ff9390e4d38a8e01c9dad28e0b",
     "_internal\\ucrtbase.dll": "3239227d27667ba20d10a880751924e5719de0078f9fce232d149d383f7681f6",
     "_internal\\unicodedata.pyd": "5e269ca6cc4b5624ebe00eda359623cdc6c07dcdc445043441e66b3c103861b4",
-    "b站downloader.exe": "b515cb7e13e94babc64ed05fac75e62d6fb41b00bdd6a46fd39c8fdfb1424dcc",
+    "b站downloader.exe": "ba94bd9a4b85a47e0767d4d1172df8254c349d33f9aa4dbabfa7cb811645902e",
     "licenses\\FFmpeg-GPL-2.0.txt": "8177f97513213526df2cf6184d8ff986c675afb514d4e68a404010521b880643",
     "licenses\\FFmpeg-GPL-3.0.txt": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986",
     "licenses\\PyInstaller-COPYING.txt": "dcf75fdb959db1e3b41c0f8505069d2ece781b5ec6b3d0a4d30975cfc6580245",
@@ -142,6 +142,6 @@
     "licenses\\yt-dlp-THIRD_PARTY_LICENSES.txt": "472aefe951c7db35e1657c1d13fd337140511ed6f2b329205105ad441c5a02b7",
     "licenses\\yt-dlp-Unlicense.txt": "7e12e5df4bae12cb21581ba157ced20e1986a0508dd10d0e8a4ab9a4cf94e85c"
   },
-  "installer_sha256": "3d63238d43b7c9bbe3e9565a37faaa0462767d60a0f70ab8a1773b1bebd8137d",
+  "installer_sha256": "2b164eaf35421e7b0f1a75b8fbd1cd3a458f7091765b8b08fc0cf7636f8f16ac",
   "date": "2026-12-20"
 }

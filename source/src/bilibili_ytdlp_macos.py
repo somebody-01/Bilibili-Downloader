@@ -46,7 +46,7 @@ from runtime_compat import configure_ffmpeg
 
 
 APP_NAME = "b站downloader"
-APP_VERSION = "1.0.0"
+APP_VERSION = "1.0.1"
 RELEASES_URL = "https://github.com/somebody-01/Bilibili-Downloader/releases"
 FROZEN = bool(getattr(sys, "frozen", False))
 ROOT_DIR = Path(getattr(sys, "_MEIPASS", Path(__file__).resolve().parent))
@@ -1070,6 +1070,12 @@ def main() -> int:
 
     try:
         ffmpeg_path = ensure_runtime()
+        # Only the interactive path schedules a check. CLI flags return before main().
+        try:
+            from release_check import start_update_check
+            start_update_check(APP_VERSION)
+        except Exception:
+            pass
         browser = choose_login_source()
         browser_id = str(browser["id"]) if browser else None
         if browser:
