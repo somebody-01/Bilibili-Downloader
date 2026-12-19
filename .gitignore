@@ -1,0 +1,11 @@
+/out/
+/*.exe
+/*.zip
+*.tmp
+__pycache__/
+*.pyc
+.vs/
+/source/build/
+/source/bin/
+/source/obj/
+/source/.venv*/

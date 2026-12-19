@@ -1,0 +1,99 @@
+name: Multiplatform build and release
+
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  PYTHONUTF8: '1'
+
+jobs:
+  windows:
+    name: Windows x64
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          architecture: x64
+          cache: pip
+          cache-dependency-path: requirements-build.txt
+      - name: Install locked build dependencies
+        run: python -m pip install -r requirements-build.txt
+      - name: Build and verify portable release
+        shell: pwsh
+        run: |
+          $metadata = Get-Content release.json -Raw | ConvertFrom-Json
+          $version = $metadata.version
+          if ($env:GITHUB_REF_TYPE -eq 'tag') { $version = $env:GITHUB_REF_NAME -replace '^v', '' }
+          python scripts/build_windows.py --version $version --build-date $metadata.date
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - uses: actions/upload-artifact@v4
+        with:
+          name: windows-x64
+          path: |
+            dist/*.zip
+            dist/*.sha256
+            dist/release-test-report.json
+            dist/b站downloader/BUILD-MANIFEST.json
+          if-no-files-found: error
+  macos:
+    name: macOS Apple Silicon
+    runs-on: macos-14
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          architecture: arm64
+          cache: pip
+          cache-dependency-path: requirements-build-macos.txt
+      - name: Build and verify Apple Silicon application
+        shell: bash
+        run: |
+          test "$(uname -m)" = arm64
+          export VERSION="$(python -c 'import json; print(json.load(open("release.json"))["version"])')"
+          export BUILD_DATE="$(python -c 'import json; print(json.load(open("release.json"))["date"])')"
+          if [[ "$GITHUB_REF_TYPE" == tag && "$GITHUB_REF_NAME" != "v$VERSION" ]]; then exit 1; fi
+          export BOOTSTRAP_PYTHON="$(command -v python)"
+          zsh scripts/build_macos_arm64.sh
+          PYTHONPATH=src .venv-build/bin/python -m unittest discover -s tests -v
+          zsh scripts/test_release.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: macos-arm64
+          path: |
+            dist/*.zip
+            dist/*.sha256
+            dist/macos-release-test-report.json
+            dist/b站downloader.app/Contents/Resources/BUILD-MANIFEST.json
+          if-no-files-found: error
+  publish:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: [windows, macos]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: '*-*64'
+          path: artifacts
+      - name: Publish both verified platform packages
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          RELEASE_TAG: ${{ github.ref_name }}
+        run: |
+          if gh release view "$RELEASE_TAG" >/dev/null 2>&1; then
+            echo "Release already exists; preserving its verified assets."
+            exit 0
+          fi
+          find artifacts -type f \( -name '*.zip' -o -name '*.sha256' \) -print0 | xargs -0 gh release create "$RELEASE_TAG" --verify-tag --title "b站downloader $RELEASE_TAG · 多平台支持版" --generate-notes
