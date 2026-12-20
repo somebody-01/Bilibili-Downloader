@@ -52,7 +52,7 @@ from runtime_compat import configure_ffmpeg
 
 
 APP_NAME = "b站downloader"
-APP_VERSION = "1.0.1"
+APP_VERSION = "1.0.2"
 RELEASES_URL = "https://github.com/somebody-01/Bilibili-Downloader/releases"
 FROZEN = bool(getattr(sys, "frozen", False))
 ROOT_DIR = Path(getattr(sys, "_MEIPASS", Path(__file__).resolve().parent))

@@ -3,10 +3,8 @@ from __future__ import annotations
 
 import json
 import os
-from pathlib import Path
 import re
 import sys
-import time
 
 OWNER_REPO = "somebody-01/Bilibili-Downloader"
 LATEST = "/repos/" + OWNER_REPO + "/releases/latest"
@@ -14,36 +12,6 @@ DOWNLOAD = "https://github.com/" + OWNER_REPO + "/releases/download/"
 LIMIT = 512 * 1024
 VERSION = re.compile(r"(0|[1-9][0-9]{0,8})\.(0|[1-9][0-9]{0,8})\.(0|[1-9][0-9]{0,8})")
 SUFFIX = {"win32": "Setup-x64.exe", "darwin": "macOS-arm64.zip"}
-
-
-def _claim_day(platform: str) -> bool:
-    # The marker belongs to the current OS user, not the video or audio cache.
-    if platform == "win32":
-        base = Path(os.environ.get("LOCALAPPDATA") or Path.home() / "AppData" / "Local")
-    else:
-        base = Path.home() / "Library" / "Application Support"
-    if not base.is_absolute():
-        return False
-    directory = base / "b站downloader" / "update-checks"
-    directory.mkdir(mode=0o700, parents=True, exist_ok=True)
-    today = time.strftime("%Y-%m-%d")
-    # Atomic exclusion across simultaneous launches. Even a failed GET counts.
-    try:
-        with (directory / (today + ".checked")).open("xb") as marker:
-            marker.write(b"1\n")
-            marker.flush()
-            os.fsync(marker.fileno())
-    except OSError:
-        return False
-    # Bound the size of the marker folder. Never inspect the downloads folder.
-    try:
-        old = time.strftime("%Y-%m-%d", time.localtime(time.time() - 32 * 86400))
-        for p in directory.glob("????-??-??.checked"):
-            if re.fullmatch(r"[0-9]{4}-[0-9]{2}-[0-9]{2}\.checked", p.name) and p.stem < old:
-                p.unlink(missing_ok=True)
-    except OSError:
-        pass
-    return True
 
 
 def _latest():
@@ -124,8 +92,6 @@ def _prompt(platform: str, current: str, tag: str, url: str) -> None:
 
 def _worker(current: str, platform: str) -> None:
     try:
-        if not _claim_day(platform):
-            return
         selected = _select(_latest(), current, platform)
         if selected and not sys.is_finalizing():
             _prompt(platform, current, *selected)

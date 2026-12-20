@@ -2,6 +2,12 @@
 
 [English](#english) · [发布流程](RELEASING.md) · [Release process](RELEASING.md#english)
 
+## [v1.0.2](https://github.com/somebody-01/Bilibili-Downloader/releases/tag/v1.0.2) · 2026-12-21
+
+- Windows 和 Apple 芯片 Mac 每次打开交互菜单时都会在后台检查一次 GitHub 正式版。同一天重新打开也能发现更新。
+- 确认后才会打开对应平台的下载链接。命令行辅助任务、登录、下载和缓存处理保持原样。
+- 修复 Windows 安装向导在目标文件夹尚未创建时可能提示“无法解析安装路径”的问题。
+
 ## [v1.0.1](https://github.com/somebody-01/Bilibili-Downloader/releases/tag/v1.0.1) · 2026-12-20
 
 - 程序启动时每天最多检查一次新版本。发现新版后会先询问，确认后才在浏览器中打开下载链接。
@@ -20,6 +26,12 @@
 ## English
 
 **Bilibili Downloader · Changelog**
+
+### [v1.0.2](https://github.com/somebody-01/Bilibili-Downloader/releases/tag/v1.0.2) · 2026-12-21
+
+- The interactive downloader checks GitHub for a stable release at every launch on Windows and Apple silicon Macs, including repeat launches on the same day.
+- Confirm the prompt to open the download for your platform. Command-line helpers, sign-in, downloads and caching are unchanged.
+- Fixed a Windows installer error when the selected destination folder did not yet exist.
 
 ### [v1.0.1](https://github.com/somebody-01/Bilibili-Downloader/releases/tag/v1.0.1) · 2026-12-20
 
