@@ -1,6 +1,6 @@
 # B 站下载器 · 更新日志
 
-[English](#english)
+[English](#english) · [发布流程](RELEASING.md) · [Release process](RELEASING.md#english)
 
 ## [v1.0.1](https://github.com/somebody-01/Bilibili-Downloader/releases/tag/v1.0.1) · 2026-12-20
 
