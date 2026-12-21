@@ -1,17 +1,24 @@
-"""User-approved, browser-only updates for the two interactive downloaders."""
+"""Check for a stable Windows installer on interactive launches."""
 from __future__ import annotations
 
 import json
 import os
 import re
 import sys
+import threading
 
 OWNER_REPO = "somebody-01/Bilibili-Downloader"
 LATEST = "/repos/" + OWNER_REPO + "/releases/latest"
-DOWNLOAD = "https://github.com/" + OWNER_REPO + "/releases/download/"
+RELEASES_URL = "https://github.com/" + OWNER_REPO + "/releases"
+DOWNLOAD = RELEASES_URL + "/download/"
+UPGRADE_STEPS = (
+    "请先等所有下载完成，再退出下载器。\n"
+    "打开下载的安装程序，确认原地升级。已下载的文件会保留。"
+)
 LIMIT = 512 * 1024
 VERSION = re.compile(r"(0|[1-9][0-9]{0,8})\.(0|[1-9][0-9]{0,8})\.(0|[1-9][0-9]{0,8})")
-SUFFIX = {"win32": "Setup-x64.exe", "darwin": "macOS-arm64.zip"}
+_start_lock = threading.Lock()
+_started = False
 
 
 def _latest():
@@ -39,8 +46,8 @@ def _latest():
         conn.close()
 
 
-def _select(release, current: str, platform: str):
-    if not isinstance(release, dict) or platform not in SUFFIX:
+def _select(release, current: str):
+    if not isinstance(release, dict) or not isinstance(current, str):
         return None
     if release.get("draft") is not False or release.get("prerelease") is not False:
         return None
@@ -54,7 +61,7 @@ def _select(release, current: str, platform: str):
     assets = release.get("assets")
     if not isinstance(assets, list):
         return None
-    filename = f"Bilibili-Downloader-{tag}-{SUFFIX[platform]}"
+    filename = f"Bilibili-Downloader-{tag}-Setup-x64.exe"
     expected = f"{DOWNLOAD}{tag}/{filename}"
     for asset in assets:
         if (isinstance(asset, dict) and asset.get("state") == "uploaded"
@@ -64,46 +71,36 @@ def _select(release, current: str, platform: str):
     return None
 
 
-def _prompt(platform: str, current: str, tag: str, url: str) -> None:
-    message = f"当前版本 v{current}，最新版本 {tag}。\n\n是否在默认浏览器中下载新版安装包？"
-    if platform == "win32":
-        import ctypes
-        # Yes / No with No as the default. No shell command or downloaded executable.
-        if ctypes.windll.user32.MessageBoxW(None, message, "B 站下载器 · 发现新版本", 0x10124) == 6:
-            os.startfile(url)
-    elif platform == "darwin":
-        import subprocess
-        script = (
-            'on run argv\n'
-            '  set choice to display dialog (item 1 of argv) with title "B 站下载器 · 发现新版本" '
-            'buttons {"取消", "下载更新"} default button "取消" cancel button "取消" giving up after 60\n'
-            '  if not (gave up of choice) and (button returned of choice is "下载更新") then return "download"\n'
-            '  return "cancel"\n'
-            'end run'
-        )
-        choice = subprocess.run(
-            ["/usr/bin/osascript", "-e", script, message], stdin=subprocess.DEVNULL,
-            stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, timeout=70, check=False
-        )
-        if choice.returncode == 0 and choice.stdout.strip() == b"download":
-            subprocess.run(["/usr/bin/open", url], stdin=subprocess.DEVNULL,
-                           stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=8, check=False)
+def _prompt(current: str, tag: str, url: str) -> None:
+    import ctypes
+
+    message = (
+        f"当前版本 v{current}，最新版本 {tag}。\n\n"
+        f"{UPGRADE_STEPS}\n\n是否在默认浏览器中下载新版安装包？"
+    )
+    # Yes / No with No as the default. Only open the verified GitHub URL.
+    if ctypes.windll.user32.MessageBoxW(None, message, "B 站下载器 · 发现新版本", 0x10124) == 6:
+        os.startfile(url)
 
 
-def _worker(current: str, platform: str) -> None:
+def _worker(current: str) -> None:
     try:
-        selected = _select(_latest(), current, platform)
+        selected = _select(_latest(), current)
         if selected and not sys.is_finalizing():
-            _prompt(platform, current, *selected)
+            _prompt(current, *selected)
     except Exception:
         # A missing network, bad response or unavailable UI must not interrupt the downloader.
         return
 
 
 def start_update_check(current: str) -> None:
-    if (sys.platform not in SUFFIX or not sys.stdin or not sys.stdin.isatty()
+    """Schedule at most one background check per interactive process."""
+    global _started
+    if (sys.platform != "win32" or not sys.stdin or not sys.stdin.isatty()
             or os.environ.get("BILIBILI_DOWNLOADER_NO_OPEN") == "1"):
         return
-    import threading
-    threading.Thread(target=_worker, args=(current, sys.platform),
-                     name="release-check", daemon=True).start()
+    with _start_lock:
+        if _started:
+            return
+        _started = True
+    threading.Thread(target=_worker, args=(current,), name="release-check", daemon=True).start()

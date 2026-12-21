@@ -1,6 +1,6 @@
 param(
     [string]$Python = "python",
-    [string]$Version = "1.0.2",
+    [string]$Version,
     [switch]$PackageOnly
 )
 $ErrorActionPreference = "Stop"
@@ -12,7 +12,8 @@ if (-not (Test-Path -LiteralPath $buildPython)) {
 }
 & $buildPython -m pip install --disable-pip-version-check -r (Join-Path $projectRoot "requirements-build.txt")
 if ($LASTEXITCODE -ne 0) { throw "安装构建依赖失败。" }
-$buildArgs = @((Join-Path $PSScriptRoot "build_windows.py"), "--version", $Version)
+$buildArgs = @((Join-Path $PSScriptRoot "build_windows.py"))
+if ($Version) { $buildArgs += @("--version", $Version) }
 if ($PackageOnly) { $buildArgs += "--package-only" }
 & $buildPython @buildArgs
 if ($LASTEXITCODE -ne 0) { throw "Windows 构建或验证失败。" }

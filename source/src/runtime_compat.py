@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 
-"""Resolve trusted FFmpeg in macOS/Windows source and frozen builds."""
+"""Resolve trusted FFmpeg in Windows source and frozen builds."""
 
 import os
 import shutil
@@ -23,7 +23,7 @@ def configure_ffmpeg():
     frozen = bool(getattr(sys, "frozen", False))
     source_root = Path(__file__).resolve().parent
     resource_root = Path(getattr(sys, "_MEIPASS", source_root))
-    executable_name = "ffmpeg.exe" if os.name == "nt" else "ffmpeg"
+    executable_name = "ffmpeg.exe"
     bundled_path = resource_root / "bin" / executable_name
 
     if frozen:
@@ -35,12 +35,6 @@ def configure_ffmpeg():
             source_root.parent / "bin" / executable_name,
             shutil.which("ffmpeg"),
         ]
-        if os.name != "nt":
-            candidates.extend([
-                "/opt/homebrew/bin/ffmpeg",
-                "/usr/local/bin/ffmpeg",
-                os.path.expanduser("~/.local/bin/ffmpeg"),
-            ])
 
     ffmpeg_path = next((str(Path(p).resolve()) for p in candidates if _is_executable(p)), None)
     if not ffmpeg_path and not frozen:
@@ -57,7 +51,7 @@ def configure_ffmpeg():
     if not ffmpeg_path:
         if frozen:
             raise RuntimeError(
-                "应用包内缺少可执行的 FFmpeg。请重新下载完整发布包并完整解压后运行。"
+                "应用包内缺少可执行的 FFmpeg。请重新运行安装程序。"
             )
         raise RuntimeError(
             "找不到 FFmpeg。请安装 requirements-build.txt 中的依赖，"

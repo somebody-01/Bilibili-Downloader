@@ -154,7 +154,7 @@ def build_video_page_url(bvid, page=None):
 
 
 def get_play_urls(bvid, cid, quality, referer):
-    """Legacy helper retained for old scripts; the macOS app never calls it."""
+    """Legacy helper retained for existing scripts."""
     try:
         requested_quality = int(quality)
     except (TypeError, ValueError):

@@ -61,10 +61,8 @@ def build(src, cfg, payload, icon, compiler, out):
     write(gen/'files.nsh',docs)
     write(gen/'folders.nsh',['RMDir "$INSTDIR\\'+n+'"' for n in sorted(folders,key=lambda x:(-x.count('\\'),x))])
     write(gen/'guard.nsh',['!insertmacro GuardFolder "'+n+'"' for n in sorted(folders,key=lambda x:(x.count('\\'),x))])
-    if cfg['license_page']:
-        content=(payload/'LICENSE').read_text(encoding='utf-8-sig')
-        (gen/'notice.txt').write_text(cfg['notice']+'\n\n'+content,encoding='utf-8-sig',newline='\r\n')
     size=sum((payload/n).stat().st_size for n in paths)
+    compile_upgrade(gen/'Upgrade.exe', payload, cfg['tag'], size)
     target=out/cfg['installer']
     params=dict(APPICON=icon,GENERATED=gen,PAYLOAD=payload,OUTPUT_INSTALLER_FILE=target,SIZE_KIB=(size+1023)//1024)
     args=[str(compiler),'/NOCONFIG','/NOCD','/INPUTCHARSET','UTF8','/OUTPUTCHARSET','UTF8','/V3','/WX']
@@ -78,6 +76,16 @@ def build(src, cfg, payload, icon, compiler, out):
         raise RuntimeError(p.stdout.decode('utf-8',errors='replace')[-2500:])
     print(target.name,len(paths),'files',target.stat().st_size,'bytes',filehash(target),flush=True)
     return target
+
+
+
+def compile_upgrade(output, payload, version, size, defaults=None):
+    import importlib.util
+    here = Path(__file__).resolve().parent
+    spec = importlib.util.spec_from_file_location('upgrade', here / 'upgrade.py')
+    engine = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(engine)
+    engine.build_upgrade(output, here / 'previous.json', payload, version, (size + 1023) // 1024, defaults)
 
 
 def main():

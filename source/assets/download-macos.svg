@@ -1,9 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="320" height="68" viewBox="0 0 320 68" role="img" aria-labelledby="title">
-  <title id="title">macOS 一键下载，macOS 14 及以上 Apple M 系列 ZIP</title>
-  <rect width="320" height="68" rx="10" fill="#363b45"/>
-  <path d="M30 20v22m-8-8 8 8 8-8m-18 13h20" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-  <g fill="#fff" font-family="Microsoft YaHei, PingFang SC, Arial, sans-serif">
-    <text x="58" y="30" font-size="23" font-weight="700">macOS 一键下载</text>
-    <text x="59" y="52" font-size="14">macOS 14+ · Apple M 系列</text>
-  </g>
-</svg>

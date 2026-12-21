@@ -322,7 +322,7 @@ class AudioTests(unittest.TestCase):
             mp3 = options.build_audio_conversion(
                 source,
                 "mp3",
-                "/usr/local/bin/ffmpeg",
+                "C:/Program Files/FFmpeg/bin/ffmpeg.exe",
                 root,
                 root,
             )
@@ -333,7 +333,7 @@ class AudioTests(unittest.TestCase):
             flac = options.build_audio_conversion(
                 source,
                 "flac",
-                "/usr/local/bin/ffmpeg",
+                "C:/Program Files/FFmpeg/bin/ffmpeg.exe",
                 root,
                 root,
             )

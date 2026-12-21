@@ -2,23 +2,24 @@
 
 # B 站下载器
 
-粘贴 BV 号或视频链接，选择分 P 和画质。可以下载带声音的视频，也可以单独保存音频或无声视频。
+粘贴 B 站视频链接或 BV 号，选好分 P 和画质，就能保存带声音的视频。也可以只下载音频或无声视频。
 
-| 平台 | 下载 v1.0.2 | 安装 |
-| --- | --- | --- |
-| Windows 10 / 11 x64 | [下载安装程序](https://github.com/somebody-01/Bilibili-Downloader/releases/download/v1.0.2/Bilibili-Downloader-v1.0.2-Setup-x64.exe) | 双击 EXE，按向导完成安装。 |
-| macOS 14 及以上，Apple 芯片 | [下载 Mac 版](https://github.com/somebody-01/Bilibili-Downloader/releases/download/v1.0.2/Bilibili-Downloader-v1.0.2-macOS-arm64.zip) | 在 Mac 上解压，将 `b站downloader.app` 拖到“应用程序”。 |
+**[下载 Windows 10 / 11 x64 安装程序 · v1.0.3](https://github.com/somebody-01/Bilibili-Downloader/releases/download/v1.0.3/Bilibili-Downloader-v1.0.3-Setup-x64.exe)** · [更新日志](CHANGELOG.md)
 
-## 开始下载
+首次安装时，双击下载的 `.exe` 文件，按向导选择安装范围、快捷方式和一个独立的空文件夹。
 
-1. 打开下载器，在终端菜单中选择登录方式或“匿名下载”。
-2. 粘贴 BV 号或链接，按提示选择要保存的内容，确认下载。
-3. 在用户主目录的 `Downloads/b站downloader` 文件夹中查看文件。
+## 下载视频或音频
 
-## 更新
+1. 打开下载器。在登录菜单中按回车匿名下载，或输入 `S` 扫码登录。可选画质取决于视频和账号权限。
+2. 粘贴视频链接、BV 号或 AV 号。遇到多 P 视频，可以输入 `1,3-5` 选中第 1、3、4、5 集。
+3. 选择要保存的内容和画质，核对后确认下载。默认保存位置是 `%USERPROFILE%\Downloads\b站downloader`。
 
-在登录菜单输入 `U` 可查看[最新版本](https://github.com/somebody-01/Bilibili-Downloader/releases)。
+请只下载你有权保存的内容。
 
-每次打开程序时，都会在后台检查一次 GitHub 正式版。只有发现适用于当前平台的更高版本时才提示。确认后由浏览器打开安装包下载链接，不会自动安装。取消或离线都不影响使用。
+## 检查更新与升级
 
-v1.0.0 需手动升级。Windows 用户请先下载新版，退出并卸载同一安装向导安装的旧版，再运行新版安装程序。Mac 用户请退出应用，在 Mac 上解压后替换“应用程序”中的旧版。
+每次打开交互菜单，下载器都会在后台检查 GitHub 正式版。发现新版后，只有你确认才会在浏览器中打开下载链接。程序不会自动安装。也可以在登录菜单输入 `U` 打开[发布页](https://github.com/somebody-01/Bilibili-Downloader/releases)。
+
+**从 v1.0.2 升级**时，等所有下载完成，退出下载器，再运行 v1.0.3 安装程序。在“确认原地升级”页核对原安装目录和安装范围，点击 **确认升级**。已下载的文件和原有的桌面、开始菜单快捷方式都会保留。
+
+只有用安装向导安装的 v1.0.2 支持原地升级。如果你用的是更早的版本，请先按原方式卸载，再安装新版。

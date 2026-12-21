@@ -2,6 +2,12 @@
 
 [English](#english) · [发布流程](RELEASING.md) · [Release process](RELEASING.md#english)
 
+## [v1.0.3](https://github.com/somebody-01/Bilibili-Downloader/releases/tag/v1.0.3) · 2026-12-22
+
+- 本版仅提供 Windows x64 安装程序。等所有下载完成并退出下载器后，运行安装程序，确认后即可从 v1.0.2 原地升级。
+- 向导沿用原安装目录和安装范围，保留已下载的文件以及桌面和开始菜单中的快捷方式。升级成功后，向导只清理旧版安装时写入、新版不再需要的文件。如果升级失败，向导会尝试恢复旧版。
+- 每次打开交互菜单仍会在后台检查新版。确认提示后，浏览器才会打开下载链接，安装程序需自行运行。
+
 ## [v1.0.2](https://github.com/somebody-01/Bilibili-Downloader/releases/tag/v1.0.2) · 2026-12-21
 
 - Windows 和 Apple 芯片 Mac 每次打开交互菜单时都会在后台检查一次 GitHub 正式版。同一天重新打开也能发现更新。
@@ -26,6 +32,12 @@
 ## English
 
 **Bilibili Downloader · Changelog**
+
+### [v1.0.3](https://github.com/somebody-01/Bilibili-Downloader/releases/tag/v1.0.3) · 2026-12-22
+
+- This release is available for Windows x64 only. Once all downloads finish, close the downloader and run the installer to review and confirm an in-place upgrade from v1.0.2.
+- Setup keeps your downloads, installation folder, installation scope and shortcuts on the desktop and Start menu. After a successful upgrade, setup removes only obsolete files installed by the previous version. If the upgrade fails, it tries to restore the previous version.
+- The interactive menu still checks for updates in the background at each launch. The download opens in your browser only after you confirm. You run the installer yourself.
 
 ### [v1.0.2](https://github.com/somebody-01/Bilibili-Downloader/releases/tag/v1.0.2) · 2026-12-21
 

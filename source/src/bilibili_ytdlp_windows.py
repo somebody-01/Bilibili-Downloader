@@ -48,12 +48,12 @@ from download_options import (
     read_audio_manifest,
     strip_part_query,
 )
+from release_check import RELEASES_URL, UPGRADE_STEPS
 from runtime_compat import configure_ffmpeg
 
 
 APP_NAME = "b站downloader"
-APP_VERSION = "1.0.2"
-RELEASES_URL = "https://github.com/somebody-01/Bilibili-Downloader/releases"
+APP_VERSION = "1.0.3"
 FROZEN = bool(getattr(sys, "frozen", False))
 ROOT_DIR = Path(getattr(sys, "_MEIPASS", Path(__file__).resolve().parent))
 
@@ -623,6 +623,7 @@ def fetch_part_catalog(
 def open_update_page() -> None:
     """Open the release list only on explicit request, without downloading anything."""
     print("\n当前版本 v{}。请在 GitHub 发布页查看是否有新版本。".format(APP_VERSION))
+    print(UPGRADE_STEPS)
     if os.environ.get("BILIBILI_DOWNLOADER_NO_OPEN") != "1":
         try:
             os.startfile(RELEASES_URL)
@@ -1083,7 +1084,7 @@ def show_failure_hint(browser_id: Optional[str]) -> None:
 def ensure_runtime() -> str:
     if not YTDLP_PATH.is_file():
         raise RuntimeError(
-            "缺少 yt-dlp.exe。发布版请重新解压完整 ZIP；"
+            "缺少 yt-dlp.exe。发布版请重新运行安装程序。"
             "源码模式请运行 .venv-build\\Scripts\\python.exe "
             "scripts/build_windows.py --fetch-only。"
         )

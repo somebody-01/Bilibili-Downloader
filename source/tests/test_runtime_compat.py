@@ -14,7 +14,7 @@ import runtime_compat
 
 
 class FfmpegResolutionTests(unittest.TestCase):
-    executable_name = "ffmpeg.exe" if os.name == "nt" else "ffmpeg"
+    executable_name = "ffmpeg.exe"
 
     @staticmethod
     def _make_executable(path):
@@ -65,35 +65,10 @@ class FfmpegResolutionTests(unittest.TestCase):
                     mock.patch.object(sys, "frozen", False, create=True), \
                     mock.patch.object(runtime_compat.shutil, "which", return_value=None), \
                     mock.patch.object(runtime_compat, "_is_executable", side_effect=lambda path: str(path) == str(executable)), \
-                    mock.patch("imageio_ffmpeg.get_ffmpeg_exe", return_value=str(executable)):
+                    mock.patch.dict(sys.modules, {"imageio_ffmpeg": types.SimpleNamespace(
+                        get_ffmpeg_exe=mock.Mock(return_value=str(executable))
+                    )}):
                 self.assertEqual(runtime_compat.configure_ffmpeg(), str(executable.resolve()))
-
-    def test_macos_frozen_bundle_uses_extensionless_ffmpeg(self):
-        with tempfile.TemporaryDirectory() as temporary:
-            root = Path(temporary)
-            executable = root / "bin" / "ffmpeg"
-            self._make_executable(executable)
-            platform_os = types.SimpleNamespace(
-                name="posix", environ=os.environ, path=os.path,
-                access=os.access, X_OK=os.X_OK,
-            )
-            with mock.patch.object(runtime_compat, "os", platform_os), \
-                    mock.patch.object(sys, "frozen", True, create=True), \
-                    mock.patch.object(sys, "_MEIPASS", str(root), create=True), \
-                    mock.patch.object(runtime_compat.shutil, "which", side_effect=AssertionError("external PATH")):
-                self.assertEqual(runtime_compat.configure_ffmpeg(), str(executable.resolve()))
-
-    def test_macos_source_preserves_homebrew_fallback(self):
-        platform_os = types.SimpleNamespace(
-            name="posix", environ=os.environ, path=os.path,
-            access=os.access, X_OK=os.X_OK,
-        )
-        with mock.patch.dict(os.environ, {}, clear=True), \
-                mock.patch.object(runtime_compat, "os", platform_os), \
-                mock.patch.object(sys, "frozen", False, create=True), \
-                mock.patch.object(runtime_compat.shutil, "which", return_value=None), \
-                mock.patch.object(runtime_compat, "_is_executable", side_effect=lambda path: str(path) == "/opt/homebrew/bin/ffmpeg"):
-            self.assertEqual(runtime_compat.configure_ffmpeg(), str(Path("/opt/homebrew/bin/ffmpeg").resolve()))
 
 
 if __name__ == "__main__":

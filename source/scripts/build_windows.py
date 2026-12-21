@@ -1,4 +1,4 @@
-"""Build the portable Windows x64 release; generated files stay in this checkout."""
+"""Build and test the Windows x64 application before installer packaging."""
 from __future__ import annotations
 
 import argparse
@@ -101,7 +101,8 @@ def write_version_resource(build, version):
                       flags=0, OS=0x40004, fileType=1, subtype=0, date=(0, 0)),
     kids=[
         StringFileInfo([StringTable('080404B0', [
-            StringStruct('FileDescription', '{APP} v{version}'),
+            StringStruct('FileDescription', '{APP}'),
+            StringStruct('InternalName', '{APP}'),
             StringStruct('FileVersion', '{version}.0'),
             StringStruct('OriginalFilename', '{APP}.exe'),
             StringStruct('ProductName', '{APP}'),
@@ -117,7 +118,6 @@ def package(version, build_date):
     app_dir = ROOT / "dist" / APP
     for name in ("README.md", "LICENSE", "THIRD-PARTY-NOTICES.md"):
         shutil.copy2(ROOT / name, app_dir / name)
-    shutil.copytree(ROOT / "docs", app_dir / "docs", dirs_exist_ok=True)
     (app_dir / "assets").mkdir(exist_ok=True)
     for asset in (ROOT / "assets").glob("*.svg"):
         shutil.copy2(asset, app_dir / "assets" / asset.name)
@@ -131,14 +131,14 @@ def package(version, build_date):
                          for p in sorted(app_dir.rglob("*"))
                          if p.is_file() and p != manifest_path}
     manifest_path.write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    archive = ROOT / "dist" / ("bilibili-downloader-{}-windows-x64-{}.zip".format(version, build_date))
+    archive = ROOT / "dist" / f"Bilibili-Downloader-v{version}-windows-x64-{build_date}.zip"
     with zipfile.ZipFile(archive, "w", zipfile.ZIP_DEFLATED, compresslevel=9) as z:
         for path in sorted(app_dir.rglob("*")):
             if path.is_file():
                 z.write(path, path.relative_to(app_dir.parent))
     checksum = digest(archive)
     archive.with_suffix(".zip.sha256").write_text(checksum + "  " + archive.name + "\n", encoding="ascii")
-    print("Release:", archive, "\nSHA-256:", checksum, flush=True)
+    print("Windows test archive:", archive, "\nSHA-256:", checksum, flush=True)
     return archive
 
 
@@ -158,8 +158,9 @@ def main():
         parser.error("version must use MAJOR.MINOR.PATCH")
     source_version = re.search(r'^APP_VERSION = "([^"]+)"',
                                (ROOT / "src/bilibili_ytdlp_windows.py").read_text("utf-8"), re.MULTILINE)
-    if source_version is None or source_version.group(1) != args.version:
-        parser.error("release version must match APP_VERSION in the frontend")
+    if (args.version != release_metadata["version"] or source_version is None
+            or source_version.group(1) != args.version):
+        parser.error("version must match release.json and APP_VERSION in the frontend")
     if sys.platform != "win32" or struct.calcsize("P") != 8 or platform.machine().upper() not in {"AMD64", "X86_64"}:
         raise RuntimeError("Build on Windows x64 with 64-bit Python")
     if args.package_only:
@@ -210,10 +211,6 @@ def main():
                        "provider_source": "https://github.com/imageio/imageio-ffmpeg/tree/v0.6.0"}},
         "files": {}
     }
-    write_licenses(app_dir / "licenses")
-    for file in sorted(app_dir.rglob("*")):
-        if file.is_file():
-            manifest["files"][file.relative_to(app_dir).as_posix()] = digest(file)
     (app_dir / "BUILD-MANIFEST.json").write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     archive = package(args.version, args.build_date)
     run([sys.executable, ROOT / "scripts/test_release.py", "--zip", archive], cwd=ROOT, env=environment)
