@@ -16,12 +16,12 @@ ShowUninstDetails show
 !include "FileFunc.nsh"
 !include "Sections.nsh"
 !define PRODUCT "B站下载器"
-!define VER "v1.0.3"
-!define FROM_VER "v1.0.2"
+!define VER "v1.0.4"
+!include "${GENERATED}\supported.nsh"
 !define MARK_SECTION "LocalApps"
 !define MARK_ID "LocalApps.BilibiliDownloader.1"
 !define UPGRADE_NOTE "请先完成下载并退出程序。升级将保留下载文件、个人设置和现有快捷方式。"
-!define RELEASE "2026-12-22"
+!define RELEASE "2026-12-31"
 !define KEY "Software\LocalApps\BilibiliDownloader"
 !define ARP "Software\Microsoft\Windows\CurrentVersion\Uninstall\LocalApps.BilibiliDownloader"
 !define LAUNCHER "b站downloader.exe"
@@ -37,11 +37,11 @@ ShowUninstDetails show
 Name "${PRODUCT} ${VER}"
 OutFile "${OUTPUT_INSTALLER_FILE}"
 BrandingText "Windows x64   /   ${VER}   /   ${RELEASE}"
-VIProductVersion "1.0.3.0"
+VIProductVersion "1.0.4.0"
 VIAddVersionKey "ProductName" "${PRODUCT}"
 VIAddVersionKey "FileDescription" "${PRODUCT} 安装程序 · ${VER}"
 VIAddVersionKey "ProductVersion" "${VER}"
-VIAddVersionKey "FileVersion" "1.0.3.0"
+VIAddVersionKey "FileVersion" "1.0.4.0"
 VIAddVersionKey "LegalCopyright" "B站下载器 · 本地打包"
 Var StartMenuFolder
 Var DeskChosen
@@ -59,7 +59,7 @@ Var MenuCreated
 !define MUI_ABORTWARNING
 !define MUI_UNABORTWARNING
 !define MUI_ICON "${APPICON}"
-!define MUI_WELCOMEPAGE_TITLE "安装 B站下载器 v1.0.3"
+!define MUI_WELCOMEPAGE_TITLE "安装 B站下载器 v1.0.4"
 !define MUI_WELCOMEPAGE_TEXT "包含下载器、FFmpeg、yt-dlp 和配套运行库。请仅下载已获得授权的内容。$\r$\n$\r$\n请选择安装范围、快捷方式和安装位置。仅当具备相应权限时，向导才会显示所有用户选项。$\r$\n$\r$\n请使用独立空目录。安装完成后不会自动启动应用。"
 !define MUI_PAGE_CUSTOMFUNCTION_PRE FreshInstallPage
 !insertmacro MUI_PAGE_WELCOME
@@ -79,7 +79,7 @@ Page custom ShowUpgrade ConfirmUpgrade
 !insertmacro MUI_PAGE_STARTMENU Application $StartMenuFolder
 !define MUI_PAGE_CUSTOMFUNCTION_SHOW UpgradeProgress
 !insertmacro MUI_PAGE_INSTFILES
-!define MUI_FINISHPAGE_TITLE "v1.0.3 安装完成"
+!define MUI_FINISHPAGE_TITLE "v1.0.4 安装完成"
 !define MUI_FINISHPAGE_TEXT "B站下载器 已安装。可以使用所选快捷方式，或在安装目录中打开 b站downloader.exe。$\r$\n$\r$\n默认下载文件夹在当前用户的下载目录中。卸载时保留已下载内容。"
 !define MUI_PAGE_CUSTOMFUNCTION_SHOW UpgradeComplete
 !insertmacro MUI_PAGE_FINISH
@@ -306,8 +306,15 @@ FunctionEnd
     ReadRegStr $R7 SHCTX "${KEY}" "Link.${ID}"
     GetFileTime "${LINK}" $R8 $R9
     ${IfNot} ${Errors}
-    ${AndIf} "$R8/$R9" == "$R7"
-        Delete "${LINK}"
+        ; NSIS releases differ in how the high bit of the low FILETIME
+        ; word is displayed. Match the exact same 64 bits in either format.
+        IntFmt $R5 "%d" $R9
+        IntFmt $R6 "%u" $R9
+        ${If} "$R8/$R9" == "$R7"
+        ${OrIf} "$R8/$R5" == "$R7"
+        ${OrIf} "$R8/$R6" == "$R7"
+            Delete "${LINK}"
+        ${EndIf}
     ${EndIf}
     ClearErrors
 !macroend

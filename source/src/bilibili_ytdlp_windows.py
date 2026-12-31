@@ -53,7 +53,7 @@ from runtime_compat import configure_ffmpeg
 
 
 APP_NAME = "b站downloader"
-APP_VERSION = "1.0.3"
+APP_VERSION = "1.0.4"
 FROZEN = bool(getattr(sys, "frozen", False))
 ROOT_DIR = Path(getattr(sys, "_MEIPASS", Path(__file__).resolve().parent))
 

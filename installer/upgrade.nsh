@@ -4,6 +4,7 @@ Var DetectedScope
 Var UpgradeScope
 Var UpgradeScopeText
 Var PreviousDir
+Var PreviousVersion
 Var UpgradeConfirmed
 Var UpgradeResult
 !define UPGRADE_RECOVERY_NOTE "上次升级可能中断，或部分文件未能自动恢复。请勿启动、卸载或再次升级程序。请保留原安装目录、.upgrade-… 文件夹及其中的旧版文件，联系维护者核对 rollback.txt 和备份后再恢复。"
@@ -63,12 +64,13 @@ Function SelectUpgrade
     ReadRegStr $0 SHCTX "${ARP}" "InstallLocation"
     ReadRegStr $1 SHCTX "${ARP}" "DisplayName"
     ReadRegStr $2 SHCTX "${ARP}" "UninstallString"
-    ReadRegStr $3 SHCTX "${ARP}" "DisplayVersion"
+    ReadRegStr $PreviousVersion SHCTX "${ARP}" "DisplayVersion"
     IfErrors mismatch
     StrCmpS $0 $PreviousDir 0 mismatch
     StrCmpS $1 "${PRODUCT}" 0 mismatch
     StrCmpS $2 '"$PreviousDir\Uninstall.exe" /$DetectedScope' 0 mismatch
-    StrCmpS $3 "${FROM_VER}" 0 unsupported
+    ; Only exact releases with an embedded inventory may enter the upgrade path.
+    !insertmacro CheckUpgradeSource
     ${If} $PreviousDir ${Contains} '$\"'
     ${OrIf} $PreviousDir ${EndsWith} "\"
         Goto mismatch
@@ -106,7 +108,7 @@ Function SelectUpgrade
     SetErrorLevel 16
     Abort
     unsupported:
-    MessageBox MB_ICONEXCLAMATION|MB_OK "此安装包仅支持将 ${PRODUCT} 从 ${FROM_VER} 升级到 ${VER}。现有版本不符合条件，未做更改。请核对 Windows 设置中显示的版本。" /SD IDOK
+    MessageBox MB_ICONEXCLAMATION|MB_OK "此安装包支持将 ${PRODUCT} 从 ${UPGRADE_SOURCES} 直接升级到 ${VER}。当前版本不在支持列表中，未做更改。请核对已安装版本或下载更新的安装包。" /SD IDOK
     SetErrorLevel 11
     Abort
     mismatch:
@@ -138,7 +140,7 @@ Function ShowUpgrade
     SendMessage $mui.Button.Next ${WM_SETTEXT} 0 "STR:确认升级(&U)"
     ${NSD_CreateLabel} 0 2u 100% 13u "${PRODUCT}"
     Pop $0
-    ${NSD_CreateLabel} 0 20u 100% 13u "已安装 ${FROM_VER}     →     升级到 ${VER}"
+    ${NSD_CreateLabel} 0 20u 100% 13u "已安装 $PreviousVersion     →     升级到 ${VER}"
     Pop $0
     ${NSD_CreateLabel} 0 38u 100% 13u "$UpgradeScopeText · 沿用原安装目录"
     Pop $0
@@ -214,15 +216,25 @@ FunctionEnd
 Function RunUpgrade
     SetOutPath "$PLUGINSDIR"
     DetailPrint "正在核对原程序文件并应用升级，请稍候。"
-    ClearErrors
-    ExecWait '"$PLUGINSDIR\Upgrade.exe" "$UpgradeScope" "$PreviousDir" "$INSTDIR"' $UpgradeResult
-    IfErrors 0 +2
-    StrCpy $UpgradeResult 14
+    ; NSIS can abbreviate the user profile in $TEMP. The helper requires a
+    ; normalized path and separately pins and validates every directory.
+    ; Keep the original $INSTDIR intact for CleanUpgrade.
+    StrCpy $0 "$INSTDIR"
+    System::Call 'kernel32::GetLongPathNameW(w r0, w .r1, i ${NSIS_MAX_STRLEN})i.r2'
+    ${If} $2 == 0
+    ${OrIf} $2 >= ${NSIS_MAX_STRLEN}
+        StrCpy $UpgradeResult 10
+    ${Else}
+        ClearErrors
+        ExecWait '"$PLUGINSDIR\Upgrade.exe" "$UpgradeScope" "$PreviousDir" "$1" "$PreviousVersion"' $UpgradeResult
+        IfErrors 0 +2
+        StrCpy $UpgradeResult 14
+    ${EndIf}
     Call CleanUpgrade
     ; Code 17 is a committed upgrade with leftover backup files.
     ${If} $UpgradeResult == 0
     ${OrIf} $UpgradeResult == 17
-        DetailPrint "已从 ${FROM_VER} 升级到 ${VER}。"
+        DetailPrint "已从 $PreviousVersion 升级到 ${VER}。"
         ${If} $UpgradeResult == 17
             DetailPrint "升级已成功，旧版备份未完全清理。请勿自行删除未经核实的文件。"
         ${EndIf}
@@ -231,7 +243,7 @@ Function RunUpgrade
     ${ElseIf} $UpgradeResult == 10
         StrCpy $0 "安装目录或临时目录不安全。请检查原路径、链接和写入权限后重试。"
     ${ElseIf} $UpgradeResult == 11
-        StrCpy $0 "原版本、安装范围或程序标记与登记不符。请使用原安装账户核对 ${FROM_VER} 的安装记录。"
+        StrCpy $0 "原版本、安装范围或程序标记与登记不符。请使用原安装账户核对 $PreviousVersion 的安装记录。"
     ${ElseIf} $UpgradeResult == 12
         StrCpy $0 "程序或相关文件仍被占用。请退出程序并关闭相关进程后重试。"
     ${ElseIf} $UpgradeResult == 13

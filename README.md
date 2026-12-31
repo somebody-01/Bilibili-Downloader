@@ -4,7 +4,7 @@
 
 粘贴 B 站视频链接或 BV 号，选好分 P 和画质，就能保存带声音的视频。也可以只下载音频或无声视频。
 
-**[下载 Windows 10 / 11 x64 安装程序 · v1.0.3](https://github.com/somebody-01/Bilibili-Downloader/releases/download/v1.0.3/Bilibili-Downloader-v1.0.3-Setup-x64.exe)** · [更新日志](CHANGELOG.md)
+**[下载 Windows 10 / 11 x64 安装程序 · v1.0.4](https://github.com/somebody-01/Bilibili-Downloader/releases/download/v1.0.4/Bilibili-Downloader-v1.0.4-Setup-x64.exe)** · [更新日志](CHANGELOG.md)
 
 首次安装时，双击下载的 `.exe` 文件，按向导选择安装范围、快捷方式和一个独立的空文件夹。
 
@@ -20,6 +20,6 @@
 
 每次打开交互菜单，下载器都会在后台检查 GitHub 正式版。发现新版后，只有你确认才会在浏览器中打开下载链接。程序不会自动安装。也可以在登录菜单输入 `U` 打开[发布页](https://github.com/somebody-01/Bilibili-Downloader/releases)。
 
-**从 v1.0.2 升级**时，等所有下载完成，退出下载器，再运行 v1.0.3 安装程序。在“确认原地升级”页核对原安装目录和安装范围，点击 **确认升级**。已下载的文件和原有的桌面、开始菜单快捷方式都会保留。
+**通过 Windows 安装向导安装的 v1.0.0 至 v1.0.3 均可直接升级到 v1.0.4。** 无需卸载，也不用逐版安装。
 
-只有用安装向导安装的 v1.0.2 支持原地升级。如果你用的是更早的版本，请先按原方式卸载，再安装新版。
+等所有下载完成，退出下载器，再运行 v1.0.4 安装程序。在 **确认原地升级** 页核对已安装版本、安装目录和安装范围，点击 **确认升级**。下载文件、个人设置以及桌面和开始菜单中的快捷方式都会保留。

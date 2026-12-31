@@ -1,5 +1,5 @@
-// .NET Framework 4.x, x64. Called by NSIS with scope, installed root and
-// a freshly extracted payload. No command or path from the registry is run.
+// .NET Framework 4.x, x64. The confirmed version selects an embedded manifest.
+// The registration and installed files must independently match that manifest.
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -175,7 +175,7 @@ internal sealed class Upgrade
 
     Upgrade(string[] args)
     {
-        Require(Environment.Is64BitProcess && args.Length == 3 &&
+        Require(Environment.Is64BitProcess && args.Length == 4 &&
                 (args[0] == "AllUsers" || args[0] == "CurrentUser"), Unsafe);
         scope = args[0];
         machine = scope == "AllUsers";
@@ -184,10 +184,12 @@ internal sealed class Upgrade
         CheckRoot(root);
         CheckRoot(stage);
 
-        using (var input = new StreamReader(Assembly.GetExecutingAssembly()
-                                           .GetManifestResourceStream("Upgrade.Inventory")))
+        var resource = Assembly.GetExecutingAssembly().GetManifestResourceStream("Upgrade.Inventory." + args[3]);
+        Require(resource != null, Registration);
+        using (var input = new StreamReader(resource))
         {
             string[] header = input.ReadLine().Split('\t');
+            Require(header.Length == 6 && header[3] == args[3], Registration);
             string id = header[0];
             title = header[1];
             launcher = header[2];
