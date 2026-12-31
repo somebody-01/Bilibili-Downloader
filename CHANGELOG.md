@@ -2,6 +2,12 @@
 
 [English](#english) · [发布流程](RELEASING.md) · [Release process](RELEASING.md#english)
 
+## [v1.0.4](https://github.com/somebody-01/Bilibili-Downloader/releases/tag/v1.0.4) · 2026-12-31
+
+- Windows 安装向导支持从 v1.0.0 至 v1.0.3 直接升级到 v1.0.4。等所有下载完成，退出下载器，再运行新版安装程序。无需卸载或安装中间版本。
+- 向导显示实际安装的版本，并按该版的文件清单核对程序。确认升级后，沿用原目录和安装范围，保留下载文件、个人设置及现有快捷方式。
+- 修复从旧版升级后再卸载时，部分未修改的快捷方式可能残留的问题。卸载仍会保留用户改动过的快捷方式。
+
 ## [v1.0.3](https://github.com/somebody-01/Bilibili-Downloader/releases/tag/v1.0.3) · 2026-12-22
 
 - 本版仅提供 Windows x64 安装程序。等所有下载完成并退出下载器后，运行安装程序，确认后即可从 v1.0.2 原地升级。
@@ -32,6 +38,12 @@
 ## English
 
 **Bilibili Downloader · Changelog**
+
+### [v1.0.4](https://github.com/somebody-01/Bilibili-Downloader/releases/tag/v1.0.4) · 2026-12-31
+
+- The Windows setup wizard can upgrade v1.0.0 through v1.0.3 directly to v1.0.4. Wait for all downloads to finish, close the downloader and run the new installer. You can skip intermediate releases without uninstalling.
+- Setup shows the installed version and checks its files against the matching inventory. After you confirm, setup keeps the installation folder and scope, downloads, preferences and existing shortcuts.
+- Fixed an issue where uninstalling after an upgrade could leave unchanged shortcuts behind. The uninstaller still keeps shortcuts you modified.
 
 ### [v1.0.3](https://github.com/somebody-01/Bilibili-Downloader/releases/tag/v1.0.3) · 2026-12-22
 

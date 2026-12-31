@@ -1,0 +1,43 @@
+{
+  "base": "v1.0.2",
+  "releases": {
+    "v1.0.2": {
+      "inventory_sha256": "56a4654b1167c4d700684a363823e2754b84291914f40abd09abefa8ec9c87ba",
+      "changes": {},
+      "setup_sha256": "de986530d2e887dd105af866aac38ef5b0065d8ea1acaf88eb3742b89cb3583f"
+    },
+    "v1.0.0": {
+      "setup_sha256": "3d63238d43b7c9bbe3e9565a37faaa0462767d60a0f70ab8a1773b1bebd8137d",
+      "inventory_sha256": "8f5c92701e3dc764694b3f999e6360032ea3e04bf8ae64e5cc39a533deb3d55a",
+      "changes": {
+        "BUILD-MANIFEST.json": "087c5186a46938c8cabfb6f6e71d230f9b927afee43477a6a3667ba2ae856933",
+        "THIRD-PARTY-NOTICES.md": "9d7c3ae9f63459737aa63b65229921047408d950665f947f5b907495408d08e9",
+        "Uninstall.exe": "12d6ab1fac5c1530cb67a9aee4791a6a0f91db9df5c498cc05b587147dca6a9b",
+        "b站downloader.exe": "b515cb7e13e94babc64ed05fac75e62d6fb41b00bdd6a46fd39c8fdfb1424dcc"
+      }
+    },
+    "v1.0.1": {
+      "setup_sha256": "2b164eaf35421e7b0f1a75b8fbd1cd3a458f7091765b8b08fc0cf7636f8f16ac",
+      "inventory_sha256": "06b0e8a10741807e5b408bfa2ce5474eb407a1eca10842e442c3c318c5942ab0",
+      "changes": {
+        "BUILD-MANIFEST.json": "6dfea6203145d62ab9531c89a4e2f7d090332fa778793b59963d56e3b5db1e06",
+        "THIRD-PARTY-NOTICES.md": "0419cb8a5a266b39fb69765b8996262c09ddd358d27005adb6ef9832f6729026",
+        "Uninstall.exe": "b503ab5f98575243ece7583988e113fce8a6887b2f074da28af9e60472c92efe",
+        "b站downloader.exe": "ba94bd9a4b85a47e0767d4d1172df8254c349d33f9aa4dbabfa7cb811645902e"
+      }
+    },
+    "v1.0.3": {
+      "setup_sha256": "2fdca8e15f3333967480406a0b981109bc9f93878dea0c899a167925b667a784",
+      "inventory_sha256": "187ad660faba6fbc368c2f86202b181cd1d43e62d456acb7c204ca4a2583132f",
+      "changes": {
+        "BUILD-MANIFEST.json": "2ddceec2fc7f43f2ee8f0bc6c79c4baf3d311b9ff9423b68e0d08deab2400501",
+        "THIRD-PARTY-NOTICES.md": "0c3002562ba551c0d8ea3a4e3f8df18ee191fb16eabd036cc575c95628927c8d",
+        "Uninstall.exe": "028ff9457338d2d3e61922bec80afdb39ab8f28f516a66f1c5ff129d5a638282",
+        "b站downloader.exe": "ee480cdc1f8c4f91d09fd9d16f0af51752e1915bf297097c7771c4c07c53416a",
+        "licenses/FFmpeg-GPL-2.0.txt": null,
+        "licenses/yt-dlp-2026.07.04-THIRD_PARTY_LICENSES.txt": null
+      }
+    }
+  },
+  "id": "BilibiliDownloader"
+}

@@ -6,8 +6,11 @@ import os
 from pathlib import Path
 import re
 import subprocess
+import sys
 
 HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE))
+from register_upgrade import check_version
 
 
 def filehash(path):
@@ -43,6 +46,8 @@ def build(src, cfg, payload, icon, compiler, out):
     if not payload.is_dir() or out.is_relative_to(payload) or out.exists():
         raise ValueError('Use an existing application folder and a separate new output folder.')
     paths=names(payload)
+    # Do not label an old application with a new installer version.
+    check_version(payload / cfg['main'], cfg['tag'], None)
     for n in cfg['required']:
         if n not in paths:
             raise FileNotFoundError(n)
@@ -74,18 +79,19 @@ def build(src, cfg, payload, icon, compiler, out):
     (out/'build.log').write_bytes(p.stdout)
     if p.returncode or not target.is_file():
         raise RuntimeError(p.stdout.decode('utf-8',errors='replace')[-2500:])
+    check_version(target, cfg['tag'], cfg['title'])
     print(target.name,len(paths),'files',target.stat().st_size,'bytes',filehash(target),flush=True)
     return target
 
 
 
-def compile_upgrade(output, payload, version, size, defaults=None):
+def compile_upgrade(output, payload, version, size):
     import importlib.util
     here = Path(__file__).resolve().parent
     spec = importlib.util.spec_from_file_location('upgrade', here / 'upgrade.py')
     engine = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(engine)
-    engine.build_upgrade(output, here / 'previous.json', payload, version, (size + 1023) // 1024, defaults)
+    engine.build_upgrade(output, here / 'previous.json', payload, version, (size + 1023) // 1024)
 
 
 def main():

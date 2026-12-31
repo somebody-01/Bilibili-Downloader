@@ -1,6 +1,6 @@
 # Third-party notices · Windows x64
 
-`b站downloader` v1.0.3 基于 [上游项目](https://github.com/srrrr22rr/bilibili_downloader) v1.3.1。前端沿用 Apache-2.0（见 `LICENSE`），保留[作者原始仓库](https://github.com/srrrr22rr/bilibili_downloader_for_mac)及更早的 [Henryhaohao/Bilibili_video_download](https://github.com/Henryhaohao/Bilibili_video_download) 来源说明。
+`b站downloader` v1.0.4 基于 [上游项目](https://github.com/srrrr22rr/bilibili_downloader) v1.3.1。前端沿用 Apache-2.0（见 `LICENSE`），保留[作者原始仓库](https://github.com/srrrr22rr/bilibili_downloader_for_mac)及更早的 [Henryhaohao/Bilibili_video_download](https://github.com/Henryhaohao/Bilibili_video_download) 来源说明。
 
 运行环境和独立媒体工具遵循各自的许可证。`BUILD-MANIFEST.json` 记录 Windows 包的依赖、工具版本与配置、文件 SHA-256。
 

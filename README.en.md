@@ -4,7 +4,7 @@
 
 Paste a Bilibili link or BV ID and pick the parts and quality you want. Save a video with sound, a silent video or just the audio.
 
-**[Download the Windows 10 / 11 x64 installer · v1.0.3](https://github.com/somebody-01/Bilibili-Downloader/releases/download/v1.0.3/Bilibili-Downloader-v1.0.3-Setup-x64.exe)** · [Changelog](CHANGELOG.md#english)
+**[Download the Windows 10 / 11 x64 installer · v1.0.4](https://github.com/somebody-01/Bilibili-Downloader/releases/download/v1.0.4/Bilibili-Downloader-v1.0.4-Setup-x64.exe)** · [Changelog](CHANGELOG.md#english)
 
 For a new installation, run the downloaded `.exe`. Choose who can use the app, which shortcuts to create and an empty folder for the app.
 
@@ -20,6 +20,6 @@ Only download content you have permission to save.
 
 Each time you open the interactive menu, the downloader checks GitHub for a new stable release in the background. It asks before opening the download link in your browser. Nothing is installed automatically. You can also type `U` in the sign-in menu to open the [releases page](https://github.com/somebody-01/Bilibili-Downloader/releases).
 
-**To upgrade from v1.0.2**, wait for all downloads to finish, close the downloader and run the v1.0.3 installer. On the **确认原地升级** (Confirm in-place upgrade) page, check the installation folder and who the app is installed for, then click **确认升级** (Confirm upgrade). Your downloads and existing desktop and Start menu shortcuts stay in place.
+**If you installed v1.0.0 through v1.0.3 with the Windows setup wizard, you can upgrade directly to v1.0.4.** You can skip intermediate releases and keep your current installation.
 
-Only copies of v1.0.2 installed with the setup wizard support this upgrade. For older versions, use the original uninstaller before installing the new version.
+Wait for all downloads to finish, close the downloader and run the v1.0.4 installer. On the **确认原地升级** (Confirm in-place upgrade) page, check the installed version, folder and who the app is installed for. Click **确认升级** (Confirm upgrade) to keep your downloads, preferences and existing desktop and Start menu shortcuts.

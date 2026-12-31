@@ -2,7 +2,7 @@
 
 适用于 Windows 10 和 Windows 11。粘贴 BV 号或视频链接，选择分 P 和画质。可下载带声音的视频、音频或无声视频。请仅下载有权保存的内容。
 
-[下载 v1.0.3 安装程序](https://github.com/somebody-01/Bilibili-Downloader/releases/download/v1.0.3/Bilibili-Downloader-v1.0.3-Setup-x64.exe)
+[下载 v1.0.4 安装程序](https://github.com/somebody-01/Bilibili-Downloader/releases/download/v1.0.4/Bilibili-Downloader-v1.0.4-Setup-x64.exe)
 
 ## 开始下载
 
@@ -17,4 +17,4 @@
 
 也可在登录菜单输入 `U` 打开 [GitHub 发布页](https://github.com/somebody-01/Bilibili-Downloader/releases)，手动下载最新安装包。
 
-先等所有下载完成，再退出下载器。打开下载的安装程序，确认原地升级。已下载的文件会保留。
+先等所有下载完成，再退出下载器。使用 v1.0.0 至 v1.0.3 的 Windows 安装版时，可以打开新安装程序，核对原版本和目录后直接确认升级。已下载的文件会保留。
